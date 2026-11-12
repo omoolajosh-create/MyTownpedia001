@@ -388,6 +388,10 @@ export default function AdminDashboard() {
                 <CheckSquare className="mr-2 h-4 w-4" />
                 Approve Content
               </Button>
+              <Button variant="outline" className="justify-start border-heritage-forest/30" onClick={() => navigate('/admin/finance')}>
+                <TrendingUp className="mr-2 h-4 w-4 text-heritage-forest" />
+                Finance Secretary Desk
+              </Button>
               <Button variant="outline" className="justify-start" onClick={() => navigate('/admin')}>
                 <TrendingUp className="mr-2 h-4 w-4" />
                 Analytics

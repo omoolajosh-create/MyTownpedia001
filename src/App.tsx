@@ -62,6 +62,7 @@ import AdminNewsManagement from "./pages/Admin/AdminNewsManagement";
 import ContentApprovalDashboard from "./pages/Admin/ContentApprovalDashboard";
 import Impact from "./pages/Impact";
 import Opportunities from "./pages/Opportunities";
+import FinanceSecretary from "./pages/Admin/FinanceSecretary";
 
 const queryClient = new QueryClient();
 
@@ -175,6 +176,7 @@ const App = () => (
             <Route path="/admin/news/create" element={<ProtectedRoute requireAdmin><AdminNewsForm /></ProtectedRoute>} />
             <Route path="/admin/news/:id/edit" element={<ProtectedRoute requireAdmin><AdminNewsForm /></ProtectedRoute>} />
             <Route path="/admin/content-approval" element={<ProtectedRoute requireAdmin><ContentApprovalDashboard /></ProtectedRoute>} />
+            <Route path="/admin/finance" element={<ProtectedRoute requireAdmin><FinanceSecretary /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
