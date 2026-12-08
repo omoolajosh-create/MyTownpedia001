@@ -106,6 +106,7 @@ export const Footer = () => {
               {[
                 { label: 'Events', href: '/events' },
                 { label: 'Crowdfunding', href: '/crowdfunding' },
+                { label: 'Support MyTownpedia', href: '/support' },
                 { label: 'Partners', href: '/partners' },
                 { label: 'Install App', href: '/install' },
                 { label: 'About Us', href: '/about' },

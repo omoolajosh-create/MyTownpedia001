@@ -29,6 +29,7 @@ export const Header = () => {
     { label: 'Events', href: '/events', icon: Calendar },
     { label: 'Crowdfunding', href: '/crowdfunding', icon: DollarSign },
     { label: 'Impact', href: '/impact', icon: HandHeart },
+    { label: 'Support', href: '/support', icon: HandHeart },
   ]
 
   const handleSignOut = async () => {
@@ -142,6 +143,15 @@ export const Header = () => {
                 {item.label}
               </Link>
             ))}
+
+            <Link
+              to="/support"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center gap-3 rounded-lg bg-primary/10 px-4 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary/20"
+            >
+              <HandHeart className="h-5 w-5" />
+              Support MyTownpedia
+            </Link>
             
             {user ? (
               <>

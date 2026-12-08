@@ -191,6 +191,33 @@ export default function Home() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Support MyTownpedia */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <ScrollReveal>
+            <div className="mx-auto grid max-w-6xl gap-8 overflow-hidden rounded-2xl bg-primary p-8 text-primary-foreground shadow-xl md:grid-cols-[1.2fr_0.8fr] md:items-center md:p-12">
+              <div>
+                <div className="flex items-center gap-2 text-primary-foreground/80">
+                  <Heart className="h-5 w-5 fill-current" />
+                  <span className="text-sm font-semibold uppercase tracking-wide">Support MyTownpedia</span>
+                </div>
+                <h2 className="mt-4 font-serif text-3xl font-bold leading-tight md:text-5xl">Help keep Ekiti stories and opportunities within reach.</h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/80">Give through an approved community campaign or talk with us about sponsoring the platform’s next stage.</p>
+              </div>
+              <div className="flex flex-col gap-3 md:items-stretch">
+                <Button asChild size="lg" variant="secondary">
+                  <Link to="/support">See how to support <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary">
+                  <Link to="/crowdfunding">View community campaigns</Link>
+                </Button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* Local News & Community Updates */}
       <section className="py-20">
         <div className="container mx-auto px-4">

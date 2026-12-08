@@ -63,6 +63,7 @@ import ContentApprovalDashboard from "./pages/Admin/ContentApprovalDashboard";
 import Impact from "./pages/Impact";
 import Opportunities from "./pages/Opportunities";
 import FinanceSecretary from "./pages/Admin/FinanceSecretary";
+import Support from "./pages/Support";
 
 const queryClient = new QueryClient();
 
@@ -164,6 +165,7 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/impact" element={<Impact />} />
             <Route path="/opportunities" element={<Opportunities />} />
+            <Route path="/support" element={<Support />} />
             <Route path="/install" element={<Install />} />
             <Route path="/time-capsule" element={<TimeCapsuleList />} />
             <Route path="/time-capsule/create" element={<ProtectedRoute><CreateTimeCapsule /></ProtectedRoute>} />
