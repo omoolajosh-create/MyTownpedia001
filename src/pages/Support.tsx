@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -13,9 +14,14 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
 import { BadgePremium } from '@/components/ui/badge-premium'
 import { Layout } from '@/components/layout/Layout'
 import { SEOHead } from '@/components/common/SEOHead'
+import { useToast } from '@/hooks/use-toast'
+import { supabase } from '@/lib/supabase'
 
 const supportAreas = [
   {
@@ -42,6 +48,36 @@ const accountabilityPoints = [
 ]
 
 export default function Support() {
+  const { toast } = useToast()
+  const [amount, setAmount] = useState('')
+  const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
+  const [message, setMessage] = useState('')
+  const [anonymous, setAnonymous] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+
+  const handleSupportSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const numericAmount = Number(amount)
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0 || !email.trim()) {
+      toast({ title: 'Add a valid amount and email', description: 'These details are needed to open the secure payment page.', variant: 'destructive' })
+      return
+    }
+    setSubmitting(true)
+    try {
+      const { data, error } = await supabase.functions.invoke('platform-support-initialize', {
+        body: { amount: numericAmount, email, donorName: anonymous ? 'Anonymous' : name, donorMessage: message, isAnonymous: anonymous },
+      })
+      if (error) throw error
+      if (!data?.authorizationUrl) throw new Error('Payment page could not be created')
+      window.location.href = data.authorizationUrl
+    } catch (error) {
+      console.error('Error initiating platform support payment:', error)
+      toast({ title: 'Payment could not be started', description: 'Please try again or contact us about sponsorship.', variant: 'destructive' })
+      setSubmitting(false)
+    }
+  }
+
   return (
     <Layout>
       <SEOHead
@@ -81,7 +117,7 @@ export default function Support() {
                 </Button>
               </div>
               <p className="mx-auto mt-5 max-w-xl text-xs text-muted-foreground">
-                Community campaign contributions use the existing Paystack-powered donation flow on approved campaigns. Platform sponsorship is arranged directly with the MyTownpedia team.
+                Platform support uses the same verified Paystack account as campaign donations, but it is recorded separately as a MyTownpedia support gift.
               </p>
             </div>
           </div>
@@ -106,6 +142,34 @@ export default function Support() {
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-muted/30 py-16 md:py-20">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-start">
+              <div>
+                <span className="text-sm font-medium uppercase tracking-wide text-primary">Give online</span>
+                <h2 className="mt-3 font-serif text-3xl font-bold md:text-4xl">Support the platform directly.</h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">Choose an amount and continue to Paystack’s secure payment page. Your gift is separate from donations made to a community campaign.</p>
+                <div className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5 text-sm leading-relaxed text-muted-foreground">
+                  MyTownpedia is currently operated by <strong className="text-foreground">Olaiya Joshua Oluwasegun</strong> while a dedicated organisation account is being arranged. Payment confirmation and support records are retained for internal accountability.
+                </div>
+              </div>
+              <Card className="border-border/70 shadow-lg">
+                <CardContent className="p-6 md:p-8">
+                  <form onSubmit={handleSupportSubmit} className="space-y-4">
+                    <div><Label htmlFor="supportAmount">Amount (NGN) *</Label><Input id="supportAmount" type="number" min="100" step="1" placeholder="e.g. 5000" value={amount} onChange={(event) => setAmount(event.target.value)} required /></div>
+                    <div><Label htmlFor="supportEmail">Email address *</Label><Input id="supportEmail" type="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></div>
+                    <div><Label htmlFor="supportName">Name</Label><Input id="supportName" placeholder="Your name" value={name} onChange={(event) => setName(event.target.value)} disabled={anonymous} /></div>
+                    <label className="flex items-center gap-2 text-sm text-muted-foreground"><input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} className="rounded" />Give anonymously</label>
+                    <div><Label htmlFor="supportMessage">Message (optional)</Label><Textarea id="supportMessage" placeholder="Leave a message of support" value={message} onChange={(event) => setMessage(event.target.value)} /></div>
+                    <Button type="submit" className="w-full" disabled={submitting}><Heart className="mr-2 h-4 w-4 fill-current" />{submitting ? 'Opening secure payment…' : 'Support MyTownpedia with Paystack'}</Button>
+                    <p className="text-center text-xs text-muted-foreground">Secure payment powered by Paystack. No bank account details are published here.</p>
+                  </form>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </section>

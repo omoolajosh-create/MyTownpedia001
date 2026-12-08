@@ -1,9 +1,12 @@
-project_id = "atokduncpttemhywwazk"
+project_id = "ejmbfwwcknzmwjcugzim"
 
 [functions.send-push-notification]
 verify_jwt = false
 
 [functions.paystack-initialize]
+verify_jwt = false
+
+[functions.platform-support-initialize]
 verify_jwt = false
 
 [functions.paystack-webhook]

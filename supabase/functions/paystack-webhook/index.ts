@@ -51,6 +51,28 @@ serve(async (req) => {
     // Handle successful charge
     if (event.event === 'charge.success') {
       const { reference, amount, customer } = event.data;
+      const metadata = event.data.metadata || {};
+
+      if (metadata.payment_type === 'platform_support') {
+        const { error: supportError } = await supabase
+          .from('platform_support_payments')
+          .update({
+            payment_status: 'paid',
+            payment_reference: reference,
+          })
+          .eq('id', metadata.support_payment_id || reference);
+
+        if (supportError) {
+          console.error('Error updating platform support payment:', supportError);
+          throw supportError;
+        }
+
+        console.log('Platform support payment processed successfully:', reference);
+        return new Response(JSON.stringify({ received: true }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        });
+      }
+
       const donationId = reference; // We used donation ID as reference
       
       console.log('Processing successful payment:', { donationId, amount });
